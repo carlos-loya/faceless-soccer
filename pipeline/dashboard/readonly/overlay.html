@@ -1,0 +1,23 @@
+<!-- Added by export_snapshot.py to the copy of index.html it makes. It only tidies the page:
+     what keeps the copy read-only is readonly/server.py. -->
+<style>
+#roBadge{font-size:11px;font-family:var(--mono);color:var(--accent);border:1px solid var(--accent);border-radius:99px;padding:3px 10px;white-space:nowrap}
+/* actions */
+.vid-cta,.vid-views button:not([onclick^="openBoard"]),.brain-bar,.tc-foot,.cmt-foot button,
+#sec-analytics .sec-head button,#sec-comments .sec-head button,#sec-comments .sec-head select,
+.save-row,.danger-panel,.panel:has(#fidIn),#dock,.em-form{display:none!important}
+/* things that only mean something on the PC or with a live YouTube sign-in */
+#schedBtn,#vbChip,.nav-item[data-sec="schedule"]{display:none!important}
+#auto-form{pointer-events:none;opacity:.75}
+</style>
+<script>
+(()=>{
+  const b=document.createElement('span');b.id='roBadge';b.textContent='__LABEL__';
+  document.querySelector('.tb-right').prepend(b);
+  const no=()=>{toast('Read-only snapshot','err');return null;};
+  act=async()=>no();
+  confirmDraft=confirmProd=confirmPublish=confirmAutoRun=confirmBrain=doHandoff=doDelete=
+    saveAutoConfig=saveEntity=fetchComments=runFetchResult=showScheduled=openVideo=no;
+  clearInterval(POLL); slowTick=fastPoll=()=>{};   /* nothing changes, so nothing to poll */
+})();
+</script>

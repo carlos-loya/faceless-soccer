@@ -40,3 +40,6 @@ out/auto/
 out/published/*
 !out/published/
 !out/published/post-log.jsonl
+
+# read-only dashboard export (pipeline/dashboard/readonly)
+out/snapshot/
